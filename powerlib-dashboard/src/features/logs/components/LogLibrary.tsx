@@ -5,6 +5,7 @@ import { groupSavedLogs } from "../logLibraryModel";
 import type { LogFilter, SavedLog } from "../logLibraryModel";
 import { useLogLibrary } from "../useLogLibrary";
 import { LogFolderBar } from "./LogFolderBar";
+import { LogFolderPrompt } from "./LogFolderPrompt";
 import { LogLibraryToolbar } from "./LogLibraryToolbar";
 import { RobotLogsButton } from "./RobotLogsButton";
 import { SavedLogGroup } from "./SavedLogGroup";
@@ -30,6 +31,7 @@ export function LogLibrary({ openId, keptIds, loading, onOpen, onOpenFile, actio
 
   let message: ReactNode = null;
   if (!library.available) message = "The logs list needs the Power Tool app. Drop a .wpilog file here instead.";
+  else if (!library.folder) message = <LogFolderPrompt message="Pick the folder your logs are in. Power Tool remembers it on this computer." onChoose={() => void library.chooseFolder()} />;
   else if (!library.exists) message = "This folder doesn't exist yet. Pick the folder your logs are in.";
   else if (library.logs.length === 0) message = library.listing ? "Looking for logs…" : "No .hoot or .wpilog files in this folder.";
   else if (groups.length === 0 && filter === "matches" && !search) {
@@ -44,7 +46,7 @@ export function LogLibrary({ openId, keptIds, loading, onOpen, onOpenFile, actio
       {library.error && <Alert severity="error">{library.error}</Alert>}
       <ScrollArea>
         {message
-          ? <Typography variant="body2" color="text.secondary" sx={{ py: 2 }}>{message}</Typography>
+          ? <Typography component="div" variant="body2" color="text.secondary" sx={{ py: 2 }}>{message}</Typography>
           : groups.map(group => (
             <SavedLogGroup key={group.id} group={group} renderLog={log => (
               <SavedLogRow key={log.id} log={log} disabled={loading} onOpen={onOpen}

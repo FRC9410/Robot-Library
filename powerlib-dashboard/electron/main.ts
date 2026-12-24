@@ -405,8 +405,6 @@ ipcMain.handle("powerlib:open-log-files", async (_event, filePaths: unknown) => 
   return readLogFiles(filePaths);
 });
 
-ipcMain.handle("powerlib:default-logs-folder", () => path.join(getDetectedRobotRoot(), "logs"));
-
 ipcMain.handle("powerlib:list-logs", async (_event, folder: unknown) => {
   if (typeof folder !== "string" || !folder) throw new Error("Pick a logs folder first.");
   return listLogFiles(folder);

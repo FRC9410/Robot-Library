@@ -1,22 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { groupLogFiles } from "./logLibraryModel";
 import type { LogFileEntry } from "./logLibraryModel";
-import { readSaved, writeSaved } from "./logUtils";
-
-const folderKey = "powerlib.logs.folder.v1";
-const isText = (value: unknown): value is string => typeof value === "string";
+import { saveLogsFolder } from "./logsFolder";
+import { useLogsFolder } from "./useLogsFolder";
 
 /** The logs folder (a setting on this laptop) and the runs saved in it. Lists the folder again on `refresh`. */
 export function useLogLibrary() {
-  const [folder, setFolder] = useState(() => readSaved(folderKey, "", isText));
+  const folder = useLogsFolder();
   const [files, setFiles] = useState<LogFileEntry[]>([]);
   const [exists, setExists] = useState(true);
   const [listing, setListing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!folder) window.powerlib?.defaultLogsFolder?.().then(setFolder).catch(() => setFolder(""));
-  }, [folder]);
 
   const refresh = useCallback(async () => {
     if (!folder || !window.powerlib?.listLogs) return;
@@ -37,9 +31,7 @@ export function useLogLibrary() {
 
   async function chooseFolder() {
     const chosen = await window.powerlib?.chooseLogsFolder?.();
-    if (!chosen) return;
-    setFolder(chosen);
-    writeSaved(folderKey, chosen);
+    if (chosen) saveLogsFolder(chosen);
   }
 
   const logs = useMemo(() => groupLogFiles(files), [files]);

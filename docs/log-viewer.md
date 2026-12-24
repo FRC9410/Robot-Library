@@ -16,11 +16,12 @@ Use **Characterize Robot** for automatic velocity and steering SysId, the manual
 
 The viewer supports **`.wpilog`** and CTRE **`.hoot`** files.
 
-1. Open the Logs tab and open its log list, or drag a file onto the tab.
-2. Choose a saved run. Use **Open another file** to browse to a file outside the selected folder.
-3. Use the folder bar's **Change** control to select a different log library folder.
+1. Open the Logs tab and click **Open log**, or drag a file onto the tab.
+2. The first time, click **Choose logs folder** and pick the folder your logs are in.
+3. Choose a saved run. Use **Open another file** to browse to a file outside the selected folder.
+4. Use the folder bar's **Change** control to select a different folder.
 
-The default library is `logs/` in the robot project root. The release ZIP includes this folder and its README. Power Tool remembers a folder selected with **Change**. Use **Matches**, **Practice**, **All**, or search to narrow the list. Select **All** if a practice or simulation run is missing from Matches. Use the refresh button to look for new files.
+There is no default folder. Power Tool remembers the one you pick on this computer. The release ZIP includes a `logs/` folder in the robot project that you can use; Git ignores the recordings in it. Use **Matches**, **Practice**, **All**, or search to narrow the list. Select **All** if a practice or simulation run is missing from Matches. Use the refresh button to look for new files.
 
 Power Tool converts `.hoot` files with a compatible CTRE Owlet before viewing them. It looks for Owlet in project tool folders, AdvantageScope's Owlet cache and PATH. A compatible converter can be placed in `power-tool/tools/`. `.wpilog` files do not require Owlet. When opening a `.hoot`, files from the same session in that directory are grouped so data from multiple CAN buses can be read together.
 
@@ -28,7 +29,8 @@ Power Tool converts `.hoot` files with a compatible CTRE Owlet before viewing th
 
 1. Connect the computer to the robot's network or USB connection.
 2. Click **Get logs from robot** when it becomes available.
-3. Select one or more runs. **Download and open** opens a single selected run; selecting several downloads them into the chosen local library.
+3. If you haven't picked a logs folder yet, click **Choose logs folder**. Downloads are saved there.
+4. Select one or more runs. **Download and open** opens a single selected run; selecting several downloads them into the chosen local library.
 
 Robot downloads use SSH/SFTP. The browser searches these locations, including one level of run subfolders:
 

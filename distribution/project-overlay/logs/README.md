@@ -1,7 +1,7 @@
 # Robot logs
 
-Power Tool uses this folder as the default local log library. In **Logs → Get logs from robot**, select runs to download. **Download and open** saves a local copy here and opens it for playback. You can also place `.wpilog` and `.hoot` recordings here to browse them in Log Viewer.
+You can keep this robot's logs here. The first time you open a log in Power Tool, it asks for your logs folder: pick this one, or any other folder. Power Tool remembers your choice on this computer, and **Change** in Log Viewer switches it.
 
-Use **Change** in Log Viewer to choose a different library folder. Power Tool remembers your selection on this computer.
+**Logs → Get logs from robot** saves runs into the folder you picked. You can also copy `.wpilog` and `.hoot` recordings into it yourself.
 
 Git ignores the recordings and subfolders here and keeps this README. Keep any logs you want to share in a separate archive or file share.

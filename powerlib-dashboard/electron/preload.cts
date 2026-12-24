@@ -35,7 +35,6 @@ contextBridge.exposeInMainWorld("powerlib", {
   openLog: () => ipcRenderer.invoke("powerlib:open-log"),
   openLogPath: (filePath: string) => ipcRenderer.invoke("powerlib:open-log-path", filePath),
   openLogFiles: (filePaths: string[]) => ipcRenderer.invoke("powerlib:open-log-files", filePaths),
-  defaultLogsFolder: () => ipcRenderer.invoke("powerlib:default-logs-folder"),
   listIntegrations: () => ipcRenderer.invoke("powerlib:list-integrations"),
   dashboardNt4: (request: unknown) => ipcRenderer.invoke("powerlib:dashboard-nt4", request),
   installIntegration: (id: string) => ipcRenderer.invoke("powerlib:install-integration", id),

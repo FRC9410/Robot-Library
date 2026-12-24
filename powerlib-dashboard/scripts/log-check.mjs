@@ -6,11 +6,11 @@ import { build } from "esbuild";
 // Usage: node scripts/log-check.mjs [--write-sample <path.wpilog>]
 // The written sample also has Phoenix TalonFX signals (swerve IDs 1-8 plus each mechanism's motors), so every Logs widget has data.
 const result = await build({
-  stdin: { contents: 'export * from "./src/features/logs/wpilog.ts"; export * from "./src/features/logs/logModel.ts"; export * as library from "./src/features/logs/logLibraryModel.ts"; export * as swerveModel from "./src/features/logs/swerveModel.ts";',
+  stdin: { contents: 'export * from "./src/features/logs/wpilog.ts"; export * from "./src/features/logs/logModel.ts"; export * as library from "./src/features/logs/logLibraryModel.ts"; export * as swerveModel from "./src/features/logs/swerveModel.ts"; export * as logsFolder from "./src/features/logs/logsFolder.ts";',
     resolveDir: fileURLToPath(new URL("..", import.meta.url)), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node"
 });
-const { library, swerveModel, parseWpilog, buildLogModel, busiestMechanism, busName, isViewerSignal, metricKey, plainMechanismKey, stepStats, valueAt, indexAt, segments,
+const { library, logsFolder, swerveModel, parseWpilog, buildLogModel, busiestMechanism, busName, isViewerSignal, metricKey, plainMechanismKey, stepStats, valueAt, indexAt, segments,
   averageAt, slotMeans, canPercentAt, matchClockAt, poseHeatmap, motorAverage } =
   await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].contents).toString("base64")}`);
 const owletBundle = await build({ entryPoints: [fileURLToPath(new URL("../electron/owlet.ts", import.meta.url))], bundle: true, write: false,
@@ -570,5 +570,18 @@ assert.equal(library.downloadFolderFor(robotRun("Qual 2"), savedLogs), "2026 NYR
 assert.equal(library.downloadFolderFor(robotLogs.find(log => !log.match), savedLogs), "Shop/2026-11-04 18-30", "Other runs go in Shop");
 
 assert.equal(library.dayRange([new Date(2026, 9, 31).getTime(), new Date(2026, 10, 1).getTime()]), "Oct 31–Nov 1");
+
+// The logs folder: nothing until the user picks one, then everyone reading it hears about the change
+const saved = new Map();
+globalThis.localStorage = { getItem: key => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) };
+assert.equal(logsFolder.getLogsFolder(), "", "There's no default logs folder");
+let folderChanges = 0;
+const stopWatching = logsFolder.subscribeLogsFolder(() => { folderChanges++; });
+logsFolder.saveLogsFolder("/logs/2026");
+assert.equal(logsFolder.getLogsFolder(), "/logs/2026");
+assert.equal(saved.get("powerlib.logs.folder.v1"), '"/logs/2026"', "The picked folder is saved for next time");
+stopWatching();
+logsFolder.saveLogsFolder("/logs/shop");
+assert.equal(folderChanges, 1);
 
 console.log("log-check passed");

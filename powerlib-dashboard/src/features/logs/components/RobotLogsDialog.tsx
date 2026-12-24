@@ -7,6 +7,7 @@ import type { SavedLog } from "../logLibraryModel";
 import { useLogLibrary } from "../useLogLibrary";
 import { useRobotLogs } from "../useRobotLogs";
 import { DeleteRobotLogsDialog } from "./DeleteRobotLogsDialog";
+import { LogFolderPrompt } from "./LogFolderPrompt";
 import { LogsDialog } from "./LogsDialog";
 import { RobotLogRow } from "./RobotLogRow";
 import { RobotLogsFooter } from "./RobotLogsFooter";
@@ -70,7 +71,9 @@ export function RobotLogsDialog({ open, onClose, onOpenLog, onDownloaded }: Robo
         </Stack>
         {robot.error && <Alert severity="error">{robot.error}</Alert>}
         <ScrollArea>
-          {!robot.listing && !robot.error && robot.logs.length === 0
+          {!local.folder
+            ? <LogFolderPrompt message="Pick the folder to save robot logs in. Power Tool remembers it on this computer." onChoose={() => void local.chooseFolder()} />
+            : !robot.listing && !robot.error && robot.logs.length === 0
             ? <Typography variant="body2" color="text.secondary" sx={{ py: 2 }}>No logs on the robot.</Typography>
             : groups.map(group => (
               <SavedLogGroup key={group.id} group={group} renderLog={log => (

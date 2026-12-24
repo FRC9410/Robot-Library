@@ -75,8 +75,6 @@ declare global {
       openLogPath: (filePath: string) => Promise<OpenedLog>;
       /** Opens these files as one session, in this order (the roboRIO's first). */
       openLogFiles: (filePaths: string[]) => Promise<OpenedLog>;
-      /** Documents\Power Tool\Logs, used until a folder is chosen. */
-      defaultLogsFolder: () => Promise<string>;
       listIntegrations: () => Promise<IntegrationView[]>;
       dashboardNt4: (request: Nt4BridgeRequest) => Promise<Nt4BridgeReply>;
       installIntegration: (id: string) => Promise<void>;
