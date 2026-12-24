@@ -15,6 +15,8 @@ Log Viewer downloads recordings to the project's `logs/` folder by default. The 
 
 The ZIP also includes `integrations/mapping.json` and `integrations/wpilib.json` for **File → Settings → Integrations**. Git can track both JSON files and ignores the other contents of `integrations/`.
 
+`AGENTS.md` gives AI coding agents instructions for this project and points them to the skills in `.agents/skills/`. `CLAUDE.md` lets Claude Code read the same file. Commit all of them, and add your team's own instructions to `AGENTS.md`.
+
 Save in Auto Builder writes Java explicitly. Rebuild/restart simulation or deploy after saving changes. Simulation console output is in `build/power-tool/simulation.log`.
 
 To update Power Tool later, close it and extract `Power-Tool-Windows-x64.zip` from GitHub Releases into this project root, replacing the bundled app and launcher files.

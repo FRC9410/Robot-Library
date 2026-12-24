@@ -56,5 +56,6 @@ power-tool/
 *.powerlib.bak
 *.powerlib.bak.*
 
-#claude
+# Claude: personal settings and worktrees
 .claude
+CLAUDE.local.md

@@ -50,7 +50,8 @@ try {
     foreach ($item in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'distribution/project-overlay') -Force) {
         Copy-Item -LiteralPath $item.FullName -Destination $stage -Recurse -Force
     }
-    Copy-Item -LiteralPath (Join-Path $repoRoot 'skills') -Destination $stage -Recurse
+    # The overlay's AGENTS.md points agents to these skills.
+    Copy-Item -LiteralPath (Join-Path $repoRoot '.agents') -Destination $stage -Recurse
     Copy-Item -LiteralPath (Join-Path $repoRoot 'distribution/integrations') -Destination $stage -Recurse
     [IO.File]::WriteAllText((Join-Path $tool 'release.txt'),
         "PowerLib 2026 / Windows x64`r`nBuilt: $([DateTime]::UtcNow.ToString('u'))`r`n$($versions -join "`r`n")`r`n")

@@ -18,9 +18,10 @@ Use this guide when changing PowerLib, developing the desktop app, or producing 
 | `templates/replacements/` | Generic robot starter files |
 | `templates/vendordeps/` | Pinned vendor dependency JSON files |
 | `powerlib-dashboard/` | Electron, React and dashboard source |
-| `distribution/project-overlay/` | Release launcher, Git ignore rules and starter instructions |
+| `distribution/project-overlay/` | Release launcher, Git ignore rules, starter instructions and the robot project's own `AGENTS.md` |
 | `distribution/integrations/` | Shared integration catalog bundled with the app and full project ZIP |
-| `skills/` | Project-local agent skill and simulation templates |
+| `AGENTS.md` | Instructions for AI coding agents working in this repo. `CLAUDE.md` imports it |
+| `.agents/skills/` | Agent skills, such as `powerlib-sim` and its simulation templates. The release ZIP copies them into robot projects |
 | `tests/` | Java, integration and release validation tools |
 
 ## Develop Power Tool
