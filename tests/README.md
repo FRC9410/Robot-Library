@@ -72,6 +72,10 @@ The robot-action check uses a disposable fake Gradle project to verify build-bef
 `powerlib-dashboard/node_modules/electron/dist/electron.exe powerlib-dashboard/scripts/networktables-drawer-electron-check.cjs`
 checks the production View menu/preload with an in-memory NT client: right-side drawer layout, filtering, menu/close/Escape toggles, full-topic subscription cleanup, and Logs navigation, window sizing and preservation across tab switches. Robot connections are blocked.
 
+From `powerlib-dashboard/` after a build, `npx electron scripts/logs-folder-electron-check.cjs`
+runs the production app with a fake folder picker and a fake robot. It checks that Open log and Get logs
+from robot ask for a logs folder, share the one that's picked, and remember it after a reload.
+
 The generated-robot check copies the release template trees into an isolated fixture, compiles the full robot template with real WPILib/vendor jars, runs the shared Java source editor, verifies initializer-only edits and unchanged custom source, and compiles all four mechanism types. Supply `-GradleExecutable` if Gradle 8.11 is outside the normal WPILib cache. This validates Java compilation, not deployment to a roboRIO.
 
 `auto-editor-check.mjs` uses a disposable copy of that fixture, checks authoring-only
